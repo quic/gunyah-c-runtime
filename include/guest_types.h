@@ -1,6 +1,7 @@
 // Automatically generated. Do not modify.
 //
 // Copyright © Qualcomm Technologies, Inc. and/or its subsidiaries.
+//
 // SPDX-License-Identifier: BSD-3-Clause
 
 #ifndef HYPTYPES_H_
@@ -35,6 +36,8 @@ typedef struct cap_rights_hwirq_b	      cap_rights_hwirq_t;
 typedef struct cap_rights_memextent_b	      cap_rights_memextent_t;
 typedef struct cap_rights_msgqueue_b	      cap_rights_msgqueue_t;
 typedef struct cap_rights_partition_b	      cap_rights_partition_t;
+typedef struct cap_rights_pci_function_b      cap_rights_pci_function_t;
+typedef struct cap_rights_pci_host_b	      cap_rights_pci_host_t;
 typedef struct cap_rights_power_b	      cap_rights_power_t;
 typedef struct cap_rights_smmuv3_b	      cap_rights_smmuv3_t;
 typedef struct cap_rights_thread_b	      cap_rights_thread_t;
@@ -60,6 +63,10 @@ typedef struct msgqueue_create_info_b	      msgqueue_create_info_t;
 typedef struct msgqueue_send_flags_b	      msgqueue_send_flags_t;
 typedef struct partition_donate_flags_b	      partition_donate_flags_t;
 typedef struct partition_query_flags_b	      partition_query_flags_t;
+typedef struct pci_capability_access_flags_b  pci_capability_access_flags_t;
+typedef struct pci_function_option_flags_b    pci_function_option_flags_t;
+typedef struct pci_host_option_flags_b	      pci_host_option_flags_t;
+typedef struct pci_responder_id_b	      pci_responder_id_t;
 typedef struct rm_env_data_hdr_s	      rm_env_data_hdr_t;
 typedef struct root_env_mmio_range_descriptor_s root_env_mmio_range_descriptor_t;
 typedef struct root_env_mmio_range_properties_b root_env_mmio_range_properties_t;
@@ -756,6 +763,7 @@ typedef struct cap_rights_addrspace_b {
 	// 4         bool map_protected
 	// 5         bool modify_protected
 	// 6         bool add_info
+	// 7         bool trigger_msi
 	// 31        bool object_activate
 	uint32_t bf[1];
 } cap_rights_addrspace_t;
@@ -1539,6 +1547,182 @@ cap_rights_partition_atomic_difference(_Atomic cap_rights_partition_t *b1,
 				       cap_rights_partition_t	       b2,
 				       memory_order		       order);
 
+// Bitfield: cap_rights_pci_function <uint32_t>
+typedef struct cap_rights_pci_function_b {
+	// 0         bool passthrough
+	// 1         bool attach
+	// 31        bool object_activate
+	uint32_t bf[1];
+} cap_rights_pci_function_t;
+
+#define cap_rights_pci_function_default()                                      \
+	(cap_rights_pci_function_t)                                            \
+	{                                                                      \
+		.bf = { 0x0U }                                                 \
+	}
+
+#define cap_rights_pci_function_cast(val_0)                                    \
+	(cap_rights_pci_function_t)                                            \
+	{                                                                      \
+		.bf = {(val_0) }                                               \
+	}
+
+uint32_t
+cap_rights_pci_function_raw(cap_rights_pci_function_t bit_field);
+
+void
+cap_rights_pci_function_init(cap_rights_pci_function_t *bit_field);
+
+// Set all unknown/unnamed fields to their expected default values.
+// Note, this does NOT clean const named fields to default values.
+cap_rights_pci_function_t
+cap_rights_pci_function_clean(cap_rights_pci_function_t bit_field);
+
+bool
+cap_rights_pci_function_is_equal(cap_rights_pci_function_t b1,
+				 cap_rights_pci_function_t b2);
+
+bool
+cap_rights_pci_function_is_empty(cap_rights_pci_function_t bit_field);
+
+// Check all unknown/unnamed fields have expected default values.
+// Note, this does NOT check:
+// - whether const named fields have their default values,
+// - whether named fields with enumerated types are in-range, or
+// - the values of named writeonly fields.
+bool
+cap_rights_pci_function_is_clean(cap_rights_pci_function_t bit_field);
+
+// Union of boolean fields of two cap_rights_pci_function_t values
+cap_rights_pci_function_t
+cap_rights_pci_function_union(cap_rights_pci_function_t b1,
+			      cap_rights_pci_function_t b2);
+
+// Intersection of boolean fields of two cap_rights_pci_function_t values
+cap_rights_pci_function_t
+cap_rights_pci_function_intersection(cap_rights_pci_function_t b1,
+				     cap_rights_pci_function_t b2);
+
+// Invert all boolean fields in a cap_rights_pci_function_t value
+cap_rights_pci_function_t
+cap_rights_pci_function_inverse(cap_rights_pci_function_t b);
+
+// Set difference of boolean fields of two cap_rights_pci_function_t values
+cap_rights_pci_function_t
+cap_rights_pci_function_difference(cap_rights_pci_function_t b1,
+				   cap_rights_pci_function_t b2);
+
+// Atomically replace a cap_rights_pci_function_t value with the union of its
+// boolean fields with a given cap_rights_pci_function_t value, and return the
+// previous value.
+cap_rights_pci_function_t
+cap_rights_pci_function_atomic_union(_Atomic cap_rights_pci_function_t *b1,
+				     cap_rights_pci_function_t		b2,
+				     memory_order			order);
+
+// Atomically replace a cap_rights_pci_function_t value with the intersection of
+// its boolean fields with a given cap_rights_pci_function_t value, and return
+// the previous value.
+cap_rights_pci_function_t
+cap_rights_pci_function_atomic_intersection(
+	_Atomic cap_rights_pci_function_t *b1, cap_rights_pci_function_t b2,
+	memory_order order);
+
+// Atomically replace a cap_rights_pci_function_t value with the set difference
+// of its boolean fields and a given cap_rights_pci_function_t value, and return
+// the previous value.
+cap_rights_pci_function_t
+cap_rights_pci_function_atomic_difference(_Atomic cap_rights_pci_function_t *b1,
+					  cap_rights_pci_function_t	     b2,
+					  memory_order order);
+
+// Bitfield: cap_rights_pci_host <uint32_t>
+typedef struct cap_rights_pci_host_b {
+	// 0         bool create_function
+	// 1         bool set_lockdown
+	// 31        bool object_activate
+	uint32_t bf[1];
+} cap_rights_pci_host_t;
+
+#define cap_rights_pci_host_default()                                          \
+	(cap_rights_pci_host_t)                                                \
+	{                                                                      \
+		.bf = { 0x0U }                                                 \
+	}
+
+#define cap_rights_pci_host_cast(val_0)                                        \
+	(cap_rights_pci_host_t)                                                \
+	{                                                                      \
+		.bf = {(val_0) }                                               \
+	}
+
+uint32_t
+cap_rights_pci_host_raw(cap_rights_pci_host_t bit_field);
+
+void
+cap_rights_pci_host_init(cap_rights_pci_host_t *bit_field);
+
+// Set all unknown/unnamed fields to their expected default values.
+// Note, this does NOT clean const named fields to default values.
+cap_rights_pci_host_t
+cap_rights_pci_host_clean(cap_rights_pci_host_t bit_field);
+
+bool
+cap_rights_pci_host_is_equal(cap_rights_pci_host_t b1,
+			     cap_rights_pci_host_t b2);
+
+bool
+cap_rights_pci_host_is_empty(cap_rights_pci_host_t bit_field);
+
+// Check all unknown/unnamed fields have expected default values.
+// Note, this does NOT check:
+// - whether const named fields have their default values,
+// - whether named fields with enumerated types are in-range, or
+// - the values of named writeonly fields.
+bool
+cap_rights_pci_host_is_clean(cap_rights_pci_host_t bit_field);
+
+// Union of boolean fields of two cap_rights_pci_host_t values
+cap_rights_pci_host_t
+cap_rights_pci_host_union(cap_rights_pci_host_t b1, cap_rights_pci_host_t b2);
+
+// Intersection of boolean fields of two cap_rights_pci_host_t values
+cap_rights_pci_host_t
+cap_rights_pci_host_intersection(cap_rights_pci_host_t b1,
+				 cap_rights_pci_host_t b2);
+
+// Invert all boolean fields in a cap_rights_pci_host_t value
+cap_rights_pci_host_t
+cap_rights_pci_host_inverse(cap_rights_pci_host_t b);
+
+// Set difference of boolean fields of two cap_rights_pci_host_t values
+cap_rights_pci_host_t
+cap_rights_pci_host_difference(cap_rights_pci_host_t b1,
+			       cap_rights_pci_host_t b2);
+
+// Atomically replace a cap_rights_pci_host_t value with the union of its
+// boolean fields with a given cap_rights_pci_host_t value, and return the
+// previous value.
+cap_rights_pci_host_t
+cap_rights_pci_host_atomic_union(_Atomic cap_rights_pci_host_t *b1,
+				 cap_rights_pci_host_t b2, memory_order order);
+
+// Atomically replace a cap_rights_pci_host_t value with the intersection of its
+// boolean fields with a given cap_rights_pci_host_t value, and return the
+// previous value.
+cap_rights_pci_host_t
+cap_rights_pci_host_atomic_intersection(_Atomic cap_rights_pci_host_t *b1,
+					cap_rights_pci_host_t	       b2,
+					memory_order		       order);
+
+// Atomically replace a cap_rights_pci_host_t value with the set difference of
+// its boolean fields and a given cap_rights_pci_host_t value, and return the
+// previous value.
+cap_rights_pci_host_t
+cap_rights_pci_host_atomic_difference(_Atomic cap_rights_pci_host_t *b1,
+				      cap_rights_pci_host_t	     b2,
+				      memory_order		     order);
+
 // Bitfield: cap_rights_power <uint32_t>
 typedef struct cap_rights_power_b {
 	// 0         bool system_suspend
@@ -1715,6 +1899,7 @@ typedef struct cap_rights_thread_b {
 	// 7         bool lifecycle
 	// 8         bool write_context
 	// 9         bool disable
+	// 10        bool bind_local_virq
 	// 31        bool object_activate
 	uint32_t bf[1];
 } cap_rights_thread_t;
@@ -2696,13 +2881,14 @@ typedef struct hyp_api_flags1_b {
 	// 0         const bool arm_v82_sve
 	// 1         const bool vgic_ext_spis
 	// 2         const bool vgic_ext_ppis
+	// 32        const bool vcpu_run_no_timer_wakeup
 	uint64_t bf[1];
 } hyp_api_flags1_t;
 
 #define hyp_api_flags1_default()                                               \
 	(hyp_api_flags1_t)                                                     \
 	{                                                                      \
-		.bf = { 0x0U }                                                 \
+		.bf = { 0x100000002U }                                         \
 	}
 
 #define hyp_api_flags1_cast(val_0)                                             \
@@ -3414,6 +3600,326 @@ partition_query_flags_is_empty(partition_query_flags_t bit_field);
 bool
 partition_query_flags_is_clean(partition_query_flags_t bit_field);
 
+// Bitfield: pci_capability_access_flags <uint64_t>
+typedef struct pci_capability_access_flags_b {
+	// 0         bool passthrough_visible
+	// 1         bool passthrough_writable
+	// 2         bool lockdown_visible
+	// 3         bool lockdown_writable
+	uint64_t bf[1];
+} pci_capability_access_flags_t;
+
+#define pci_capability_access_flags_default()                                  \
+	(pci_capability_access_flags_t)                                        \
+	{                                                                      \
+		.bf = { 0x0U }                                                 \
+	}
+
+#define pci_capability_access_flags_cast(val_0)                                \
+	(pci_capability_access_flags_t)                                        \
+	{                                                                      \
+		.bf = {(val_0) }                                               \
+	}
+
+uint64_t
+pci_capability_access_flags_raw(pci_capability_access_flags_t bit_field);
+
+void
+pci_capability_access_flags_init(pci_capability_access_flags_t *bit_field);
+
+// Set all unknown/unnamed fields to their expected default values.
+// Note, this does NOT clean const named fields to default values.
+pci_capability_access_flags_t
+pci_capability_access_flags_clean(pci_capability_access_flags_t bit_field);
+
+bool
+pci_capability_access_flags_is_equal(pci_capability_access_flags_t b1,
+				     pci_capability_access_flags_t b2);
+
+bool
+pci_capability_access_flags_is_empty(pci_capability_access_flags_t bit_field);
+
+// Check all unknown/unnamed fields have expected default values.
+// Note, this does NOT check:
+// - whether const named fields have their default values,
+// - whether named fields with enumerated types are in-range, or
+// - the values of named writeonly fields.
+bool
+pci_capability_access_flags_is_clean(pci_capability_access_flags_t bit_field);
+
+// Union of boolean fields of two pci_capability_access_flags_t values
+pci_capability_access_flags_t
+pci_capability_access_flags_union(pci_capability_access_flags_t b1,
+				  pci_capability_access_flags_t b2);
+
+// Intersection of boolean fields of two pci_capability_access_flags_t values
+pci_capability_access_flags_t
+pci_capability_access_flags_intersection(pci_capability_access_flags_t b1,
+					 pci_capability_access_flags_t b2);
+
+// Invert all boolean fields in a pci_capability_access_flags_t value
+pci_capability_access_flags_t
+pci_capability_access_flags_inverse(pci_capability_access_flags_t b);
+
+// Set difference of boolean fields of two pci_capability_access_flags_t values
+pci_capability_access_flags_t
+pci_capability_access_flags_difference(pci_capability_access_flags_t b1,
+				       pci_capability_access_flags_t b2);
+
+// Atomically replace a pci_capability_access_flags_t value with the union of
+// its boolean fields with a given pci_capability_access_flags_t value, and
+// return the previous value.
+pci_capability_access_flags_t
+pci_capability_access_flags_atomic_union(
+	_Atomic pci_capability_access_flags_t *b1,
+	pci_capability_access_flags_t b2, memory_order order);
+
+// Atomically replace a pci_capability_access_flags_t value with the
+// intersection of its boolean fields with a given pci_capability_access_flags_t
+// value, and return the previous value.
+pci_capability_access_flags_t
+pci_capability_access_flags_atomic_intersection(
+	_Atomic pci_capability_access_flags_t *b1,
+	pci_capability_access_flags_t b2, memory_order order);
+
+// Atomically replace a pci_capability_access_flags_t value with the set
+// difference of its boolean fields and a given pci_capability_access_flags_t
+// value, and return the previous value.
+pci_capability_access_flags_t
+pci_capability_access_flags_atomic_difference(
+	_Atomic pci_capability_access_flags_t *b1,
+	pci_capability_access_flags_t b2, memory_order order);
+
+// Bitfield: pci_function_option_flags <uint64_t>
+typedef struct pci_function_option_flags_b {
+	// 0         bool passthrough
+	// 1         bool sr_iov_vf
+	uint64_t bf[1];
+} pci_function_option_flags_t;
+
+#define pci_function_option_flags_default()                                    \
+	(pci_function_option_flags_t)                                          \
+	{                                                                      \
+		.bf = { 0x0U }                                                 \
+	}
+
+#define pci_function_option_flags_cast(val_0)                                  \
+	(pci_function_option_flags_t)                                          \
+	{                                                                      \
+		.bf = {(val_0) }                                               \
+	}
+
+uint64_t
+pci_function_option_flags_raw(pci_function_option_flags_t bit_field);
+
+void
+pci_function_option_flags_init(pci_function_option_flags_t *bit_field);
+
+// Set all unknown/unnamed fields to their expected default values.
+// Note, this does NOT clean const named fields to default values.
+pci_function_option_flags_t
+pci_function_option_flags_clean(pci_function_option_flags_t bit_field);
+
+bool
+pci_function_option_flags_is_equal(pci_function_option_flags_t b1,
+				   pci_function_option_flags_t b2);
+
+bool
+pci_function_option_flags_is_empty(pci_function_option_flags_t bit_field);
+
+// Check all unknown/unnamed fields have expected default values.
+// Note, this does NOT check:
+// - whether const named fields have their default values,
+// - whether named fields with enumerated types are in-range, or
+// - the values of named writeonly fields.
+bool
+pci_function_option_flags_is_clean(pci_function_option_flags_t bit_field);
+
+// Union of boolean fields of two pci_function_option_flags_t values
+pci_function_option_flags_t
+pci_function_option_flags_union(pci_function_option_flags_t b1,
+				pci_function_option_flags_t b2);
+
+// Intersection of boolean fields of two pci_function_option_flags_t values
+pci_function_option_flags_t
+pci_function_option_flags_intersection(pci_function_option_flags_t b1,
+				       pci_function_option_flags_t b2);
+
+// Invert all boolean fields in a pci_function_option_flags_t value
+pci_function_option_flags_t
+pci_function_option_flags_inverse(pci_function_option_flags_t b);
+
+// Set difference of boolean fields of two pci_function_option_flags_t values
+pci_function_option_flags_t
+pci_function_option_flags_difference(pci_function_option_flags_t b1,
+				     pci_function_option_flags_t b2);
+
+// Atomically replace a pci_function_option_flags_t value with the union of its
+// boolean fields with a given pci_function_option_flags_t value, and return the
+// previous value.
+pci_function_option_flags_t
+pci_function_option_flags_atomic_union(_Atomic pci_function_option_flags_t *b1,
+				       pci_function_option_flags_t	    b2,
+				       memory_order order);
+
+// Atomically replace a pci_function_option_flags_t value with the intersection
+// of its boolean fields with a given pci_function_option_flags_t value, and
+// return the previous value.
+pci_function_option_flags_t
+pci_function_option_flags_atomic_intersection(
+	_Atomic pci_function_option_flags_t *b1, pci_function_option_flags_t b2,
+	memory_order order);
+
+// Atomically replace a pci_function_option_flags_t value with the set
+// difference of its boolean fields and a given pci_function_option_flags_t
+// value, and return the previous value.
+pci_function_option_flags_t
+pci_function_option_flags_atomic_difference(
+	_Atomic pci_function_option_flags_t *b1, pci_function_option_flags_t b2,
+	memory_order order);
+
+typedef enum pci_host_lockdown_state_e {
+	PCI_HOST_LOCKDOWN_STATE_PERMISSIVE = 0,
+	PCI_HOST_LOCKDOWN_STATE_SCANNING   = 1,
+	PCI_HOST_LOCKDOWN_STATE_RESTRICTED = 2
+} pci_host_lockdown_state_t;
+
+#define PCI_HOST_LOCKDOWN_STATE__MAX PCI_HOST_LOCKDOWN_STATE_RESTRICTED
+#define PCI_HOST_LOCKDOWN_STATE__MIN PCI_HOST_LOCKDOWN_STATE_PERMISSIVE
+
+// Bitfield: pci_host_option_flags <uint64_t>
+typedef struct pci_host_option_flags_b {
+	// 0         bool pcie
+	// 1         bool lockdown
+	uint64_t bf[1];
+} pci_host_option_flags_t;
+
+#define pci_host_option_flags_default()                                        \
+	(pci_host_option_flags_t)                                              \
+	{                                                                      \
+		.bf = { 0x1U }                                                 \
+	}
+
+#define pci_host_option_flags_cast(val_0)                                      \
+	(pci_host_option_flags_t)                                              \
+	{                                                                      \
+		.bf = {(val_0) }                                               \
+	}
+
+uint64_t
+pci_host_option_flags_raw(pci_host_option_flags_t bit_field);
+
+void
+pci_host_option_flags_init(pci_host_option_flags_t *bit_field);
+
+// Set all unknown/unnamed fields to their expected default values.
+// Note, this does NOT clean const named fields to default values.
+pci_host_option_flags_t
+pci_host_option_flags_clean(pci_host_option_flags_t bit_field);
+
+bool
+pci_host_option_flags_is_equal(pci_host_option_flags_t b1,
+			       pci_host_option_flags_t b2);
+
+bool
+pci_host_option_flags_is_empty(pci_host_option_flags_t bit_field);
+
+// Check all unknown/unnamed fields have expected default values.
+// Note, this does NOT check:
+// - whether const named fields have their default values,
+// - whether named fields with enumerated types are in-range, or
+// - the values of named writeonly fields.
+bool
+pci_host_option_flags_is_clean(pci_host_option_flags_t bit_field);
+
+// Union of boolean fields of two pci_host_option_flags_t values
+pci_host_option_flags_t
+pci_host_option_flags_union(pci_host_option_flags_t b1,
+			    pci_host_option_flags_t b2);
+
+// Intersection of boolean fields of two pci_host_option_flags_t values
+pci_host_option_flags_t
+pci_host_option_flags_intersection(pci_host_option_flags_t b1,
+				   pci_host_option_flags_t b2);
+
+// Invert all boolean fields in a pci_host_option_flags_t value
+pci_host_option_flags_t
+pci_host_option_flags_inverse(pci_host_option_flags_t b);
+
+// Set difference of boolean fields of two pci_host_option_flags_t values
+pci_host_option_flags_t
+pci_host_option_flags_difference(pci_host_option_flags_t b1,
+				 pci_host_option_flags_t b2);
+
+// Atomically replace a pci_host_option_flags_t value with the union of its
+// boolean fields with a given pci_host_option_flags_t value, and return the
+// previous value.
+pci_host_option_flags_t
+pci_host_option_flags_atomic_union(_Atomic pci_host_option_flags_t *b1,
+				   pci_host_option_flags_t	    b2,
+				   memory_order			    order);
+
+// Atomically replace a pci_host_option_flags_t value with the intersection of
+// its boolean fields with a given pci_host_option_flags_t value, and return the
+// previous value.
+pci_host_option_flags_t
+pci_host_option_flags_atomic_intersection(_Atomic pci_host_option_flags_t *b1,
+					  pci_host_option_flags_t	   b2,
+					  memory_order order);
+
+// Atomically replace a pci_host_option_flags_t value with the set difference of
+// its boolean fields and a given pci_host_option_flags_t value, and return the
+// previous value.
+pci_host_option_flags_t
+pci_host_option_flags_atomic_difference(_Atomic pci_host_option_flags_t *b1,
+					pci_host_option_flags_t		 b2,
+					memory_order			 order);
+
+// Bitfield: pci_responder_id <uint16_t>
+typedef struct pci_responder_id_b {
+	// 2:0       index_t function
+	// 7:3       index_t slot
+	// 15:8      index_t bus
+	uint16_t bf[1];
+} pci_responder_id_t;
+
+#define pci_responder_id_default()                                             \
+	(pci_responder_id_t)                                                   \
+	{                                                                      \
+		.bf = { 0x0U }                                                 \
+	}
+
+#define pci_responder_id_cast(val_0)                                           \
+	(pci_responder_id_t)                                                   \
+	{                                                                      \
+		.bf = {(val_0) }                                               \
+	}
+
+uint16_t
+pci_responder_id_raw(pci_responder_id_t bit_field);
+
+void
+pci_responder_id_init(pci_responder_id_t *bit_field);
+
+// Set all unknown/unnamed fields to their expected default values.
+// Note, this does NOT clean const named fields to default values.
+pci_responder_id_t
+pci_responder_id_clean(pci_responder_id_t bit_field);
+
+bool
+pci_responder_id_is_equal(pci_responder_id_t b1, pci_responder_id_t b2);
+
+bool
+pci_responder_id_is_empty(pci_responder_id_t bit_field);
+
+// Check all unknown/unnamed fields have expected default values.
+// Note, this does NOT check:
+// - whether const named fields have their default values,
+// - whether named fields with enumerated types are in-range, or
+// - the values of named writeonly fields.
+bool
+pci_responder_id_is_clean(pci_responder_id_t bit_field);
+
 typedef uint64_t register_t;
 
 struct rm_env_data_hdr_s {
@@ -3554,10 +4060,11 @@ scheduler_yield_control_is_clean(scheduler_yield_control_t bit_field);
 typedef enum sdei_error_reason_e {
 	SDEI_ERROR_REASON_UNKNOWN		= 0,
 	SDEI_ERROR_REASON_SENT_BY_USER		= 1,
-	SDEI_ERROR_REASON_VIRTUAL_WATCHDOG_BITE = 2
+	SDEI_ERROR_REASON_VIRTUAL_WATCHDOG_BITE = 2,
+	SDEI_ERROR_REASON_SENT_BY_EL3		= 3
 } sdei_error_reason_t;
 
-#define SDEI_ERROR_REASON__MAX SDEI_ERROR_REASON_VIRTUAL_WATCHDOG_BITE
+#define SDEI_ERROR_REASON__MAX SDEI_ERROR_REASON_SENT_BY_EL3
 #define SDEI_ERROR_REASON__MIN SDEI_ERROR_REASON_UNKNOWN
 
 // Bitfield: sdei_error_flags <uint64_t>
@@ -3793,6 +4300,16 @@ typedef enum vcpu_affinity_type_e {
 #define VCPU_AFFINITY_TYPE__MAX VCPU_AFFINITY_TYPE_PLATFORM_CPU_INDEX
 #define VCPU_AFFINITY_TYPE__MIN VCPU_AFFINITY_TYPE_CPU_INDEX
 
+typedef enum vcpu_local_virq_type_e {
+	VCPU_LOCAL_VIRQ_TYPE_RESERVED	    = 0,
+	VCPU_LOCAL_VIRQ_TYPE_VIRTUAL_TIMER  = 1,
+	VCPU_LOCAL_VIRQ_TYPE_PHYSICAL_TIMER = 2,
+	VCPU_LOCAL_VIRQ_TYPE_SPE_BUFFER	    = 3
+} vcpu_local_virq_type_t;
+
+#define VCPU_LOCAL_VIRQ_TYPE__MAX VCPU_LOCAL_VIRQ_TYPE_SPE_BUFFER
+#define VCPU_LOCAL_VIRQ_TYPE__MIN VCPU_LOCAL_VIRQ_TYPE_RESERVED
+
 // Bitfield: vcpu_option_flags <uint64_t>
 typedef struct vcpu_option_flags_b {
 	// 0         bool pinned
@@ -3801,10 +4318,12 @@ typedef struct vcpu_option_flags_b {
 	// 3         bool sve_allowed
 	// 4         bool debug_allowed
 	// 5         bool trace_allowed
+	// 7         bool mpam_allowed
 	// 8         bool critical
 	// 9         bool vcpu_run_scheduled
 	// 10        bool sme_allowed
 	// 11        bool sdei_allowed
+	// 12        bool vcpu_run_no_timer_wakeup
 	// 63        bool hlos_vm
 	uint64_t bf[1];
 } vcpu_option_flags_t;
@@ -4149,15 +4668,16 @@ vcpu_run_poweroff_flags_atomic_difference(_Atomic vcpu_run_poweroff_flags_t *b1,
 					  memory_order order);
 
 typedef enum vcpu_run_state_e {
-	VCPU_RUN_STATE_READY		     = 0,
-	VCPU_RUN_STATE_EXPECTS_WAKEUP	     = 1,
-	VCPU_RUN_STATE_POWERED_OFF	     = 2,
-	VCPU_RUN_STATE_BLOCKED		     = 3,
-	VCPU_RUN_STATE_ADDRSPACE_VMMIO_READ  = 4,
-	VCPU_RUN_STATE_ADDRSPACE_VMMIO_WRITE = 5,
-	VCPU_RUN_STATE_FAULT		     = 6,
-	VCPU_RUN_STATE_ADDRSPACE_PAGE_FAULT  = 7,
-	VCPU_RUN_STATE_PSCI_SYSTEM_RESET     = 256
+	VCPU_RUN_STATE_READY			 = 0,
+	VCPU_RUN_STATE_EXPECTS_WAKEUP		 = 1,
+	VCPU_RUN_STATE_POWERED_OFF		 = 2,
+	VCPU_RUN_STATE_BLOCKED			 = 3,
+	VCPU_RUN_STATE_ADDRSPACE_VMMIO_READ	 = 4,
+	VCPU_RUN_STATE_ADDRSPACE_VMMIO_WRITE	 = 5,
+	VCPU_RUN_STATE_FAULT			 = 6,
+	VCPU_RUN_STATE_ADDRSPACE_PAGE_FAULT	 = 7,
+	VCPU_RUN_STATE_EXPECTS_WAKEUP_OR_TIMEOUT = 8,
+	VCPU_RUN_STATE_PSCI_SYSTEM_RESET	 = 256
 } vcpu_run_state_t;
 
 #define VCPU_RUN_STATE__MAX VCPU_RUN_STATE_PSCI_SYSTEM_RESET
@@ -5667,6 +6187,18 @@ cap_rights_addrspace_copy_add_info(cap_rights_addrspace_t	*bit_field_dst,
 				   const cap_rights_addrspace_t *bit_field_src);
 
 void
+cap_rights_addrspace_set_trigger_msi(cap_rights_addrspace_t *bit_field,
+				     bool		     val);
+
+bool
+cap_rights_addrspace_get_trigger_msi(const cap_rights_addrspace_t *bit_field);
+
+void
+cap_rights_addrspace_copy_trigger_msi(
+	cap_rights_addrspace_t	     *bit_field_dst,
+	const cap_rights_addrspace_t *bit_field_src);
+
+void
 cap_rights_addrspace_set_object_activate(cap_rights_addrspace_t *bit_field,
 					 bool			 val);
 
@@ -6038,6 +6570,80 @@ cap_rights_partition_copy_object_activate(
 	const cap_rights_partition_t *bit_field_src);
 
 void
+cap_rights_pci_function_set_passthrough(cap_rights_pci_function_t *bit_field,
+					bool			   val);
+
+bool
+cap_rights_pci_function_get_passthrough(
+	const cap_rights_pci_function_t *bit_field);
+
+void
+cap_rights_pci_function_copy_passthrough(
+	cap_rights_pci_function_t	*bit_field_dst,
+	const cap_rights_pci_function_t *bit_field_src);
+
+void
+cap_rights_pci_function_set_attach(cap_rights_pci_function_t *bit_field,
+				   bool			      val);
+
+bool
+cap_rights_pci_function_get_attach(const cap_rights_pci_function_t *bit_field);
+
+void
+cap_rights_pci_function_copy_attach(
+	cap_rights_pci_function_t	*bit_field_dst,
+	const cap_rights_pci_function_t *bit_field_src);
+
+void
+cap_rights_pci_function_set_object_activate(
+	cap_rights_pci_function_t *bit_field, bool val);
+
+bool
+cap_rights_pci_function_get_object_activate(
+	const cap_rights_pci_function_t *bit_field);
+
+void
+cap_rights_pci_function_copy_object_activate(
+	cap_rights_pci_function_t	*bit_field_dst,
+	const cap_rights_pci_function_t *bit_field_src);
+
+void
+cap_rights_pci_host_set_create_function(cap_rights_pci_host_t *bit_field,
+					bool		       val);
+
+bool
+cap_rights_pci_host_get_create_function(const cap_rights_pci_host_t *bit_field);
+
+void
+cap_rights_pci_host_copy_create_function(
+	cap_rights_pci_host_t	    *bit_field_dst,
+	const cap_rights_pci_host_t *bit_field_src);
+
+void
+cap_rights_pci_host_set_set_lockdown(cap_rights_pci_host_t *bit_field,
+				     bool		    val);
+
+bool
+cap_rights_pci_host_get_set_lockdown(const cap_rights_pci_host_t *bit_field);
+
+void
+cap_rights_pci_host_copy_set_lockdown(
+	cap_rights_pci_host_t	    *bit_field_dst,
+	const cap_rights_pci_host_t *bit_field_src);
+
+void
+cap_rights_pci_host_set_object_activate(cap_rights_pci_host_t *bit_field,
+					bool		       val);
+
+bool
+cap_rights_pci_host_get_object_activate(const cap_rights_pci_host_t *bit_field);
+
+void
+cap_rights_pci_host_copy_object_activate(
+	cap_rights_pci_host_t	    *bit_field_dst,
+	const cap_rights_pci_host_t *bit_field_src);
+
+void
 cap_rights_power_set_system_suspend(cap_rights_power_t *bit_field, bool val);
 
 bool
@@ -6196,6 +6802,16 @@ cap_rights_thread_get_disable(const cap_rights_thread_t *bit_field);
 void
 cap_rights_thread_copy_disable(cap_rights_thread_t	 *bit_field_dst,
 			       const cap_rights_thread_t *bit_field_src);
+
+void
+cap_rights_thread_set_bind_local_virq(cap_rights_thread_t *bit_field, bool val);
+
+bool
+cap_rights_thread_get_bind_local_virq(const cap_rights_thread_t *bit_field);
+
+void
+cap_rights_thread_copy_bind_local_virq(cap_rights_thread_t *bit_field_dst,
+				       const cap_rights_thread_t *bit_field_src);
 
 void
 cap_rights_thread_set_object_activate(cap_rights_thread_t *bit_field, bool val);
@@ -6744,6 +7360,9 @@ hyp_api_flags1_get_vgic_ext_spis(const hyp_api_flags1_t *bit_field);
 bool
 hyp_api_flags1_get_vgic_ext_ppis(const hyp_api_flags1_t *bit_field);
 
+bool
+hyp_api_flags1_get_vcpu_run_no_timer_wakeup(const hyp_api_flags1_t *bit_field);
+
 uint64_t
 hyp_api_flags2_get_res0_0(const hyp_api_flags2_t *bit_field);
 
@@ -7136,6 +7755,154 @@ uint32_t
 partition_query_flags_get_res0(const partition_query_flags_t *bit_field);
 
 void
+pci_capability_access_flags_set_passthrough_visible(
+	pci_capability_access_flags_t *bit_field, bool val);
+
+bool
+pci_capability_access_flags_get_passthrough_visible(
+	const pci_capability_access_flags_t *bit_field);
+
+void
+pci_capability_access_flags_copy_passthrough_visible(
+	pci_capability_access_flags_t	    *bit_field_dst,
+	const pci_capability_access_flags_t *bit_field_src);
+
+void
+pci_capability_access_flags_set_passthrough_writable(
+	pci_capability_access_flags_t *bit_field, bool val);
+
+bool
+pci_capability_access_flags_get_passthrough_writable(
+	const pci_capability_access_flags_t *bit_field);
+
+void
+pci_capability_access_flags_copy_passthrough_writable(
+	pci_capability_access_flags_t	    *bit_field_dst,
+	const pci_capability_access_flags_t *bit_field_src);
+
+void
+pci_capability_access_flags_set_lockdown_visible(
+	pci_capability_access_flags_t *bit_field, bool val);
+
+bool
+pci_capability_access_flags_get_lockdown_visible(
+	const pci_capability_access_flags_t *bit_field);
+
+void
+pci_capability_access_flags_copy_lockdown_visible(
+	pci_capability_access_flags_t	    *bit_field_dst,
+	const pci_capability_access_flags_t *bit_field_src);
+
+void
+pci_capability_access_flags_set_lockdown_writable(
+	pci_capability_access_flags_t *bit_field, bool val);
+
+bool
+pci_capability_access_flags_get_lockdown_writable(
+	const pci_capability_access_flags_t *bit_field);
+
+void
+pci_capability_access_flags_copy_lockdown_writable(
+	pci_capability_access_flags_t	    *bit_field_dst,
+	const pci_capability_access_flags_t *bit_field_src);
+
+void
+pci_function_option_flags_set_passthrough(
+	pci_function_option_flags_t *bit_field, bool val);
+
+bool
+pci_function_option_flags_get_passthrough(
+	const pci_function_option_flags_t *bit_field);
+
+void
+pci_function_option_flags_copy_passthrough(
+	pci_function_option_flags_t	  *bit_field_dst,
+	const pci_function_option_flags_t *bit_field_src);
+
+void
+pci_function_option_flags_set_sr_iov_vf(pci_function_option_flags_t *bit_field,
+					bool			     val);
+
+bool
+pci_function_option_flags_get_sr_iov_vf(
+	const pci_function_option_flags_t *bit_field);
+
+void
+pci_function_option_flags_copy_sr_iov_vf(
+	pci_function_option_flags_t	  *bit_field_dst,
+	const pci_function_option_flags_t *bit_field_src);
+
+pci_host_lockdown_state_t
+pci_host_lockdown_state_raw_cast(uint32_t val);
+
+#define pci_host_lockdown_state_cast(val)                                      \
+	pci_host_lockdown_state_raw_cast((uint32_t)(val))
+
+pci_host_lockdown_state_result_t
+pci_host_lockdown_state_raw_cast_safe(uint32_t val);
+
+#define pci_host_lockdown_state_cast_safe(val)                                 \
+	pci_host_lockdown_state_raw_cast_safe((uint32_t)(val))
+
+bool
+pci_host_lockdown_state_raw_is_valid(uint32_t val);
+
+#define pci_host_lockdown_state_is_valid(val)                                  \
+	pci_host_lockdown_state_raw_is_valid((uint32_t)(val))
+
+void
+pci_host_option_flags_set_pcie(pci_host_option_flags_t *bit_field, bool val);
+
+bool
+pci_host_option_flags_get_pcie(const pci_host_option_flags_t *bit_field);
+
+void
+pci_host_option_flags_copy_pcie(pci_host_option_flags_t	      *bit_field_dst,
+				const pci_host_option_flags_t *bit_field_src);
+
+void
+pci_host_option_flags_set_lockdown(pci_host_option_flags_t *bit_field,
+				   bool			    val);
+
+bool
+pci_host_option_flags_get_lockdown(const pci_host_option_flags_t *bit_field);
+
+void
+pci_host_option_flags_copy_lockdown(
+	pci_host_option_flags_t	      *bit_field_dst,
+	const pci_host_option_flags_t *bit_field_src);
+
+void
+pci_responder_id_set_function(pci_responder_id_t *bit_field, index_t val);
+
+index_t
+pci_responder_id_get_function(const pci_responder_id_t *bit_field);
+
+void
+pci_responder_id_copy_function(pci_responder_id_t	*bit_field_dst,
+			       const pci_responder_id_t *bit_field_src);
+
+void
+pci_responder_id_set_slot(pci_responder_id_t *bit_field, index_t val);
+
+index_t
+pci_responder_id_get_slot(const pci_responder_id_t *bit_field);
+
+void
+pci_responder_id_copy_slot(pci_responder_id_t	    *bit_field_dst,
+			   const pci_responder_id_t *bit_field_src);
+
+void
+pci_responder_id_set_bus(pci_responder_id_t *bit_field, index_t val);
+
+index_t
+pci_responder_id_get_bus(const pci_responder_id_t *bit_field);
+
+void
+pci_responder_id_copy_bus(pci_responder_id_t	   *bit_field_dst,
+			  const pci_responder_id_t *bit_field_src);
+
+void
 root_env_mmio_range_properties_set_num_pages(
 	root_env_mmio_range_properties_t *bit_field, uint32_t val);
 
@@ -7506,6 +8273,24 @@ vcpu_affinity_type_raw_is_valid(int32_t val);
 #define vcpu_affinity_type_is_valid(val)                                       \
 	vcpu_affinity_type_raw_is_valid((int32_t)(val))
 
+vcpu_local_virq_type_t
+vcpu_local_virq_type_raw_cast(uint32_t val);
+
+#define vcpu_local_virq_type_cast(val)                                         \
+	vcpu_local_virq_type_raw_cast((uint32_t)(val))
+
+vcpu_local_virq_type_result_t
+vcpu_local_virq_type_raw_cast_safe(uint32_t val);
+
+#define vcpu_local_virq_type_cast_safe(val)                                    \
+	vcpu_local_virq_type_raw_cast_safe((uint32_t)(val))
+
+bool
+vcpu_local_virq_type_raw_is_valid(uint32_t val);
+
+#define vcpu_local_virq_type_is_valid(val)                                     \
+	vcpu_local_virq_type_raw_is_valid((uint32_t)(val))
+
 void
 vcpu_option_flags_set_pinned(vcpu_option_flags_t *bit_field, bool val);
 
@@ -7572,6 +8357,16 @@ vcpu_option_flags_copy_trace_allowed(vcpu_option_flags_t       *bit_field_dst,
 				     const vcpu_option_flags_t *bit_field_src);
 
 void
+vcpu_option_flags_set_mpam_allowed(vcpu_option_flags_t *bit_field, bool val);
+
+bool
+vcpu_option_flags_get_mpam_allowed(const vcpu_option_flags_t *bit_field);
+
+void
+vcpu_option_flags_copy_mpam_allowed(vcpu_option_flags_t	      *bit_field_dst,
+				    const vcpu_option_flags_t *bit_field_src);
+
+void
 vcpu_option_flags_set_critical(vcpu_option_flags_t *bit_field, bool val);
 
 bool
@@ -7612,6 +8407,19 @@ vcpu_option_flags_get_sdei_allowed(const vcpu_option_flags_t *bit_field);
 void
 vcpu_option_flags_copy_sdei_allowed(vcpu_option_flags_t	      *bit_field_dst,
 				    const vcpu_option_flags_t *bit_field_src);
+
+void
+vcpu_option_flags_set_vcpu_run_no_timer_wakeup(vcpu_option_flags_t *bit_field,
+					       bool		    val);
+
+bool
+vcpu_option_flags_get_vcpu_run_no_timer_wakeup(
+	const vcpu_option_flags_t *bit_field);
+
+void
+vcpu_option_flags_copy_vcpu_run_no_timer_wakeup(
+	vcpu_option_flags_t	  *bit_field_dst,
+	const vcpu_option_flags_t *bit_field_src);
 
 void
 vcpu_option_flags_set_hlos_vm(vcpu_option_flags_t *bit_field, bool val);

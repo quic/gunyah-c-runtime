@@ -2406,6 +2406,136 @@ gunyah_hyp_partition_create_vsmmuv2(cap_id_t src_partition, cap_id_t cspace)
 	};
 }
 
+gunyah_hyp_partition_create_pci_host_result_t
+gunyah_hyp_partition_create_pci_host(cap_id_t src_partition, cap_id_t cspace)
+{
+	const register register_t in_x0_ __asm__("x0") =
+		(register_t)src_partition;
+	const register register_t in_x1_ __asm__("x1") = (register_t)cspace;
+	register register_t	  in_x2_ __asm__("x2") = 0x0U;
+	register error_t	  out_x0_ __asm__("x0");
+	register uint64_t	  out_x1_ __asm__("x1");
+
+	__asm__ volatile("hvc 0x607a"
+			 : "=r"(out_x0_), "=r"(out_x1_), "+r"(in_x2_)
+			 : "r"(in_x0_), "r"(in_x1_)
+			 : "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10",
+			   "x11", "x12", "x13", "x14", "x15", "x16", "x17");
+
+	return (gunyah_hyp_partition_create_pci_host_result_t){
+		.error	 = (error_t)out_x0_,
+		.new_cap = (cap_id_t)out_x1_,
+	};
+}
+
+error_t
+gunyah_hyp_pci_host_configure(cap_id_t pci_host, cap_id_t aspace,
+			      cap_id_t cam_me, vmaddr_t cam_base,
+			      pci_host_option_flags_t options)
+{
+	const register register_t in_x0_ __asm__("x0") = (register_t)pci_host;
+	register register_t	  in_x1_ __asm__("x1") = (register_t)aspace;
+	register register_t	  in_x2_ __asm__("x2") = (register_t)cam_me;
+	register register_t	  in_x3_ __asm__("x3") = (register_t)cam_base;
+	register register_t in_x4_ __asm__("x4") = (register_t)options.bf[0];
+	register register_t in_x5_ __asm__("x5") = 0x0U;
+	register error_t    out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x607b"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_),
+			   "+r"(in_x3_), "+r"(in_x4_), "+r"(in_x5_)
+			 : "r"(in_x0_)
+			 : "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13",
+			   "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
+}
+
+error_t
+gunyah_hyp_pci_host_add_aperture(cap_id_t pci_host, cap_id_t mem_me,
+				 vmaddr_t mem_base)
+{
+	const register register_t in_x0_ __asm__("x0") = (register_t)pci_host;
+	register register_t	  in_x1_ __asm__("x1") = (register_t)mem_me;
+	register register_t	  in_x2_ __asm__("x2") = (register_t)mem_base;
+	register register_t	  in_x3_ __asm__("x3") = 0x0U;
+	register error_t	  out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x607c"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_),
+			   "+r"(in_x3_)
+			 : "r"(in_x0_)
+			 : "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11",
+			   "x12", "x13", "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
+}
+
+error_t
+gunyah_hyp_pci_host_set_lockdown(cap_id_t		   pci_host,
+				 pci_host_lockdown_state_t lockdown_state)
+{
+	const register register_t in_x0_ __asm__("x0") = (register_t)pci_host;
+	register register_t in_x1_ __asm__("x1") = (register_t)lockdown_state;
+	register register_t in_x2_ __asm__("x2") = 0x0U;
+	register error_t    out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x607d"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_)
+			 : "r"(in_x0_)
+			 : "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10",
+			   "x11", "x12", "x13", "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
+}
+
+gunyah_hyp_partition_create_pci_function_result_t
+gunyah_hyp_partition_create_pci_function(cap_id_t src_partition,
+					 cap_id_t cspace)
+{
+	const register register_t in_x0_ __asm__("x0") =
+		(register_t)src_partition;
+	const register register_t in_x1_ __asm__("x1") = (register_t)cspace;
+	register register_t	  in_x2_ __asm__("x2") = 0x0U;
+	register error_t	  out_x0_ __asm__("x0");
+	register uint64_t	  out_x1_ __asm__("x1");
+
+	__asm__ volatile("hvc 0x607e"
+			 : "=r"(out_x0_), "=r"(out_x1_), "+r"(in_x2_)
+			 : "r"(in_x0_), "r"(in_x1_)
+			 : "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10",
+			   "x11", "x12", "x13", "x14", "x15", "x16", "x17");
+
+	return (gunyah_hyp_partition_create_pci_function_result_t){
+		.error	 = (error_t)out_x0_,
+		.new_cap = (cap_id_t)out_x1_,
+	};
+}
+
+error_t
+gunyah_hyp_pci_function_configure(cap_id_t pci_function, cap_id_t pci_host,
+				  pci_responder_id_t	      responder_id,
+				  pci_function_option_flags_t options)
+{
+	const register register_t in_x0_ __asm__("x0") =
+		(register_t)pci_function;
+	register register_t in_x1_ __asm__("x1") = (register_t)pci_host;
+	register register_t in_x2_ __asm__("x2") =
+		(register_t)responder_id.bf[0];
+	register register_t in_x3_ __asm__("x3") = (register_t)options.bf[0];
+	register register_t in_x4_ __asm__("x4") = 0x0U;
+	register error_t    out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x607f"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_),
+			   "+r"(in_x3_), "+r"(in_x4_)
+			 : "r"(in_x0_)
+			 : "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12",
+			   "x13", "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
+}
+
 gunyah_hyp_sdei_get_error_flags_result_t
 gunyah_hyp_sdei_get_error_flags(void)
 {
@@ -2506,6 +2636,67 @@ gunyah_hyp_power_cpu_suspend(cap_id_t system_power, uint64_t power_state)
 	return (error_t)out_x0_;
 }
 
+error_t
+gunyah_hyp_vcpu_set_local_virq(cap_id_t		      cap_id,
+			       vcpu_local_virq_type_t virq_type, virq_t virq)
+{
+	const register register_t in_x0_ __asm__("x0") = (register_t)cap_id;
+	register register_t	  in_x1_ __asm__("x1") = (register_t)virq_type;
+	register register_t	  in_x2_ __asm__("x2") = (register_t)virq;
+	register register_t	  in_x3_ __asm__("x3") = 0x0U;
+	register error_t	  out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x6085"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_),
+			   "+r"(in_x3_)
+			 : "r"(in_x0_)
+			 : "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11",
+			   "x12", "x13", "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
+}
+
+error_t
+gunyah_hyp_pci_function_add_capability(cap_id_t pci_function, size_t offset,
+				       size_t			     size,
+				       pci_capability_access_flags_t flags)
+{
+	const register register_t in_x0_ __asm__("x0") =
+		(register_t)pci_function;
+	register register_t in_x1_ __asm__("x1") = (register_t)offset;
+	register register_t in_x2_ __asm__("x2") = (register_t)size;
+	register register_t in_x3_ __asm__("x3") = (register_t)flags.bf[0];
+	register register_t in_x4_ __asm__("x4") = 0x0U;
+	register error_t    out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x6086"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_),
+			   "+r"(in_x3_), "+r"(in_x4_)
+			 : "r"(in_x0_)
+			 : "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12",
+			   "x13", "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
+}
+
+error_t
+gunyah_hyp_pci_function_set_passthrough(cap_id_t pci_function, bool enable)
+{
+	const register register_t in_x0_ __asm__("x0") =
+		(register_t)pci_function;
+	register register_t in_x1_ __asm__("x1") = (register_t)enable;
+	register register_t in_x2_ __asm__("x2") = 0x0U;
+	register error_t    out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x6087"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_)
+			 : "r"(in_x0_)
+			 : "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10",
+			   "x11", "x12", "x13", "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
+}
+
 gunyah_hyp_viommu_bind_streams_result_t
 gunyah_hyp_viommu_bind_streams(cap_id_t viommu_cap, cap_id_t iommu_cap,
 			       viommu_stream_id_t stream_id_start,
@@ -2556,4 +2747,25 @@ gunyah_hyp_viommu_unbind_streams(cap_id_t	    viommu_cap,
 		.error = (error_t)out_x0_,
 		.count = (count_t)out_x1_,
 	};
+}
+
+error_t
+gunyah_hyp_addrspace_trigger_msi(cap_id_t addrspace, vmaddr_t mailbox,
+				 uint32_t message, index_t device_id)
+{
+	const register register_t in_x0_ __asm__("x0") = (register_t)addrspace;
+	register register_t	  in_x1_ __asm__("x1") = (register_t)mailbox;
+	register register_t	  in_x2_ __asm__("x2") = (register_t)message;
+	register register_t	  in_x3_ __asm__("x3") = (register_t)device_id;
+	register register_t	  in_x4_ __asm__("x4") = 0x0U;
+	register error_t	  out_x0_ __asm__("x0");
+
+	__asm__ volatile("hvc 0x6093"
+			 : "=r"(out_x0_), "+r"(in_x1_), "+r"(in_x2_),
+			   "+r"(in_x3_), "+r"(in_x4_)
+			 : "r"(in_x0_)
+			 : "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12",
+			   "x13", "x14", "x15", "x16", "x17");
+
+	return (error_t)out_x0_;
 }

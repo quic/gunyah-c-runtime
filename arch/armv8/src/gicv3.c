@@ -166,7 +166,7 @@ gicr_wait_for_write(struct gicr_s *gicr)
 void
 platform_irq_init(void)
 {
-	// FIXME:
+	// FIXME: Gitlab issue #1 - jsuann.
 	count_t num_irqs = PLATFORM_NUM_IRQS;
 
 	// FIXME: map if using page table & not already mapped

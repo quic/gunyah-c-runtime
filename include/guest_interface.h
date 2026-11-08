@@ -677,6 +677,43 @@ typedef struct gunyah_hyp_partition_create_vsmmuv2_result {
 gunyah_hyp_partition_create_vsmmuv2_result_t
 gunyah_hyp_partition_create_vsmmuv2(cap_id_t src_partition, cap_id_t cspace);
 
+typedef struct gunyah_hyp_partition_create_pci_host_result {
+	error_t _Alignas(register_t) error;
+	uint8_t _pad0[4]; // Pad for struct static zero initialization
+	cap_id_t _Alignas(register_t) new_cap;
+} gunyah_hyp_partition_create_pci_host_result_t;
+
+gunyah_hyp_partition_create_pci_host_result_t
+gunyah_hyp_partition_create_pci_host(cap_id_t src_partition, cap_id_t cspace);
+
+error_t
+gunyah_hyp_pci_host_configure(cap_id_t pci_host, cap_id_t aspace,
+			      cap_id_t cam_me, vmaddr_t cam_base,
+			      pci_host_option_flags_t options);
+
+error_t
+gunyah_hyp_pci_host_add_aperture(cap_id_t pci_host, cap_id_t mem_me,
+				 vmaddr_t mem_base);
+
+error_t
+gunyah_hyp_pci_host_set_lockdown(cap_id_t		   pci_host,
+				 pci_host_lockdown_state_t lockdown_state);
+
+typedef struct gunyah_hyp_partition_create_pci_function_result {
+	error_t _Alignas(register_t) error;
+	uint8_t _pad0[4]; // Pad for struct static zero initialization
+	cap_id_t _Alignas(register_t) new_cap;
+} gunyah_hyp_partition_create_pci_function_result_t;
+
+gunyah_hyp_partition_create_pci_function_result_t
+gunyah_hyp_partition_create_pci_function(cap_id_t src_partition,
+					 cap_id_t cspace);
+
+error_t
+gunyah_hyp_pci_function_configure(cap_id_t pci_function, cap_id_t pci_host,
+				  pci_responder_id_t	      responder_id,
+				  pci_function_option_flags_t options);
+
 typedef struct gunyah_hyp_sdei_get_error_flags_result {
 	error_t _Alignas(register_t) error;
 	uint8_t _pad0[4]; // Pad for struct static zero initialization
@@ -707,6 +744,18 @@ gunyah_hyp_vpm_group_set_threshold(cap_id_t vpm_group, uint64_t power_state);
 error_t
 gunyah_hyp_power_cpu_suspend(cap_id_t system_power, uint64_t power_state);
 
+error_t
+gunyah_hyp_vcpu_set_local_virq(cap_id_t		      cap_id,
+			       vcpu_local_virq_type_t virq_type, virq_t virq);
+
+error_t
+gunyah_hyp_pci_function_add_capability(cap_id_t pci_function, size_t offset,
+				       size_t			     size,
+				       pci_capability_access_flags_t flags);
+
+error_t
+gunyah_hyp_pci_function_set_passthrough(cap_id_t pci_function, bool enable);
+
 typedef struct gunyah_hyp_viommu_bind_streams_result {
 	error_t _Alignas(register_t) error;
 	uint8_t _pad0[4]; // Pad for struct static zero initialization
@@ -730,3 +779,7 @@ gunyah_hyp_viommu_unbind_streams_result_t
 gunyah_hyp_viommu_unbind_streams(cap_id_t	    viommu_cap,
 				 viommu_stream_id_t stream_id_start,
 				 count_t	    stream_count);
+
+error_t
+gunyah_hyp_addrspace_trigger_msi(cap_id_t addrspace, vmaddr_t mailbox,
+				 uint32_t message, index_t device_id);

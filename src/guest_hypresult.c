@@ -618,6 +618,54 @@ cap_rights_partition_ptr_result_ok(cap_rights_partition_t *ret)
 	return (cap_rights_partition_ptr_result_t){ .r = ret, .e = OK };
 }
 
+cap_rights_pci_function_result_t
+cap_rights_pci_function_result_error(error_t err)
+{
+	return (cap_rights_pci_function_result_t){ .e = err };
+}
+
+cap_rights_pci_function_result_t
+cap_rights_pci_function_result_ok(cap_rights_pci_function_t ret)
+{
+	return (cap_rights_pci_function_result_t){ .r = ret, .e = OK };
+}
+
+cap_rights_pci_function_ptr_result_t
+cap_rights_pci_function_ptr_result_error(error_t err)
+{
+	return (cap_rights_pci_function_ptr_result_t){ .e = err };
+}
+
+cap_rights_pci_function_ptr_result_t
+cap_rights_pci_function_ptr_result_ok(cap_rights_pci_function_t *ret)
+{
+	return (cap_rights_pci_function_ptr_result_t){ .r = ret, .e = OK };
+}
+
+cap_rights_pci_host_result_t
+cap_rights_pci_host_result_error(error_t err)
+{
+	return (cap_rights_pci_host_result_t){ .e = err };
+}
+
+cap_rights_pci_host_result_t
+cap_rights_pci_host_result_ok(cap_rights_pci_host_t ret)
+{
+	return (cap_rights_pci_host_result_t){ .r = ret, .e = OK };
+}
+
+cap_rights_pci_host_ptr_result_t
+cap_rights_pci_host_ptr_result_error(error_t err)
+{
+	return (cap_rights_pci_host_ptr_result_t){ .e = err };
+}
+
+cap_rights_pci_host_ptr_result_t
+cap_rights_pci_host_ptr_result_ok(cap_rights_pci_host_t *ret)
+{
+	return (cap_rights_pci_host_ptr_result_t){ .r = ret, .e = OK };
+}
+
 cap_rights_power_result_t
 cap_rights_power_result_error(error_t err)
 {
@@ -1602,6 +1650,126 @@ partition_query_type_ptr_result_ok(partition_query_type_t *ret)
 	return (partition_query_type_ptr_result_t){ .r = ret, .e = OK };
 }
 
+pci_capability_access_flags_result_t
+pci_capability_access_flags_result_error(error_t err)
+{
+	return (pci_capability_access_flags_result_t){ .e = err };
+}
+
+pci_capability_access_flags_result_t
+pci_capability_access_flags_result_ok(pci_capability_access_flags_t ret)
+{
+	return (pci_capability_access_flags_result_t){ .r = ret, .e = OK };
+}
+
+pci_capability_access_flags_ptr_result_t
+pci_capability_access_flags_ptr_result_error(error_t err)
+{
+	return (pci_capability_access_flags_ptr_result_t){ .e = err };
+}
+
+pci_capability_access_flags_ptr_result_t
+pci_capability_access_flags_ptr_result_ok(pci_capability_access_flags_t *ret)
+{
+	return (pci_capability_access_flags_ptr_result_t){ .r = ret, .e = OK };
+}
+
+pci_function_option_flags_result_t
+pci_function_option_flags_result_error(error_t err)
+{
+	return (pci_function_option_flags_result_t){ .e = err };
+}
+
+pci_function_option_flags_result_t
+pci_function_option_flags_result_ok(pci_function_option_flags_t ret)
+{
+	return (pci_function_option_flags_result_t){ .r = ret, .e = OK };
+}
+
+pci_function_option_flags_ptr_result_t
+pci_function_option_flags_ptr_result_error(error_t err)
+{
+	return (pci_function_option_flags_ptr_result_t){ .e = err };
+}
+
+pci_function_option_flags_ptr_result_t
+pci_function_option_flags_ptr_result_ok(pci_function_option_flags_t *ret)
+{
+	return (pci_function_option_flags_ptr_result_t){ .r = ret, .e = OK };
+}
+
+pci_host_lockdown_state_result_t
+pci_host_lockdown_state_result_error(error_t err)
+{
+	return (pci_host_lockdown_state_result_t){ .e = err };
+}
+
+pci_host_lockdown_state_result_t
+pci_host_lockdown_state_result_ok(pci_host_lockdown_state_t ret)
+{
+	return (pci_host_lockdown_state_result_t){ .r = ret, .e = OK };
+}
+
+pci_host_lockdown_state_ptr_result_t
+pci_host_lockdown_state_ptr_result_error(error_t err)
+{
+	return (pci_host_lockdown_state_ptr_result_t){ .e = err };
+}
+
+pci_host_lockdown_state_ptr_result_t
+pci_host_lockdown_state_ptr_result_ok(pci_host_lockdown_state_t *ret)
+{
+	return (pci_host_lockdown_state_ptr_result_t){ .r = ret, .e = OK };
+}
+
+pci_host_option_flags_result_t
+pci_host_option_flags_result_error(error_t err)
+{
+	return (pci_host_option_flags_result_t){ .e = err };
+}
+
+pci_host_option_flags_result_t
+pci_host_option_flags_result_ok(pci_host_option_flags_t ret)
+{
+	return (pci_host_option_flags_result_t){ .r = ret, .e = OK };
+}
+
+pci_host_option_flags_ptr_result_t
+pci_host_option_flags_ptr_result_error(error_t err)
+{
+	return (pci_host_option_flags_ptr_result_t){ .e = err };
+}
+
+pci_host_option_flags_ptr_result_t
+pci_host_option_flags_ptr_result_ok(pci_host_option_flags_t *ret)
+{
+	return (pci_host_option_flags_ptr_result_t){ .r = ret, .e = OK };
+}
+
+pci_responder_id_result_t
+pci_responder_id_result_error(error_t err)
+{
+	return (pci_responder_id_result_t){ .e = err };
+}
+
+pci_responder_id_result_t
+pci_responder_id_result_ok(pci_responder_id_t ret)
+{
+	return (pci_responder_id_result_t){ .r = ret, .e = OK };
+}
+
+pci_responder_id_ptr_result_t
+pci_responder_id_ptr_result_error(error_t err)
+{
+	return (pci_responder_id_ptr_result_t){ .e = err };
+}
+
+pci_responder_id_ptr_result_t
+pci_responder_id_ptr_result_ok(pci_responder_id_t *ret)
+{
+	return (pci_responder_id_ptr_result_t){ .r = ret, .e = OK };
+}
+
 pgtable_access_result_t
 pgtable_access_result_error(error_t err)
 {
@@ -2230,6 +2398,30 @@ vcpu_affinity_type_ptr_result_t
 vcpu_affinity_type_ptr_result_ok(vcpu_affinity_type_t *ret)
 {
 	return (vcpu_affinity_type_ptr_result_t){ .r = ret, .e = OK };
+}
+
+vcpu_local_virq_type_result_t
+vcpu_local_virq_type_result_error(error_t err)
+{
+	return (vcpu_local_virq_type_result_t){ .e = err };
+}
+
+vcpu_local_virq_type_result_t
+vcpu_local_virq_type_result_ok(vcpu_local_virq_type_t ret)
+{
+	return (vcpu_local_virq_type_result_t){ .r = ret, .e = OK };
+}
+
+vcpu_local_virq_type_ptr_result_t
+vcpu_local_virq_type_ptr_result_error(error_t err)
+{
+	return (vcpu_local_virq_type_ptr_result_t){ .e = err };
+}
+
+vcpu_local_virq_type_ptr_result_t
+vcpu_local_virq_type_ptr_result_ok(vcpu_local_virq_type_t *ret)
+{
+	return (vcpu_local_virq_type_ptr_result_t){ .r = ret, .e = OK };
 }
 
 vcpu_option_flags_result_t

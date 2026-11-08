@@ -28,7 +28,7 @@ exit_loop(int32_t ec)
 	exit_trigger(ec);
 
 	for (;;) {
-		// FIXME:
+		// FIXME: GitLab Ticket #5 - apouladi.
 		asm_wait_for_event(&ec);
 	}
 }

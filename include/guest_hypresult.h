@@ -516,6 +516,46 @@ cap_rights_partition_ptr_result_error(error_t err);
 cap_rights_partition_ptr_result_t
 cap_rights_partition_ptr_result_ok(cap_rights_partition_t *ret);
 
+typedef struct cap_rights_pci_function_result {
+	cap_rights_pci_function_t   r;
+	error_t alignas(register_t) e;
+} cap_rights_pci_function_result_t;
+
+cap_rights_pci_function_result_t
+cap_rights_pci_function_result_error(error_t err);
+cap_rights_pci_function_result_t
+cap_rights_pci_function_result_ok(cap_rights_pci_function_t ret);
+
+typedef struct cap_rights_pci_function_ptr_result {
+	cap_rights_pci_function_t  *r;
+	error_t alignas(register_t) e;
+} cap_rights_pci_function_ptr_result_t;
+
+cap_rights_pci_function_ptr_result_t
+cap_rights_pci_function_ptr_result_error(error_t err);
+cap_rights_pci_function_ptr_result_t
+cap_rights_pci_function_ptr_result_ok(cap_rights_pci_function_t *ret);
+
+typedef struct cap_rights_pci_host_result {
+	cap_rights_pci_host_t	    r;
+	error_t alignas(register_t) e;
+} cap_rights_pci_host_result_t;
+
+cap_rights_pci_host_result_t
+cap_rights_pci_host_result_error(error_t err);
+cap_rights_pci_host_result_t
+cap_rights_pci_host_result_ok(cap_rights_pci_host_t ret);
+
+typedef struct cap_rights_pci_host_ptr_result {
+	cap_rights_pci_host_t	   *r;
+	error_t alignas(register_t) e;
+} cap_rights_pci_host_ptr_result_t;
+
+cap_rights_pci_host_ptr_result_t
+cap_rights_pci_host_ptr_result_error(error_t err);
+cap_rights_pci_host_ptr_result_t
+cap_rights_pci_host_ptr_result_ok(cap_rights_pci_host_t *ret);
+
 typedef struct cap_rights_power_result {
 	cap_rights_power_t	    r;
 	error_t alignas(register_t) e;
@@ -1336,6 +1376,106 @@ partition_query_type_ptr_result_error(error_t err);
 partition_query_type_ptr_result_t
 partition_query_type_ptr_result_ok(partition_query_type_t *ret);
 
+typedef struct pci_capability_access_flags_result {
+	pci_capability_access_flags_t r;
+	error_t alignas(register_t)   e;
+} pci_capability_access_flags_result_t;
+
+pci_capability_access_flags_result_t
+pci_capability_access_flags_result_error(error_t err);
+pci_capability_access_flags_result_t
+pci_capability_access_flags_result_ok(pci_capability_access_flags_t ret);
+
+typedef struct pci_capability_access_flags_ptr_result {
+	pci_capability_access_flags_t *r;
+	error_t alignas(register_t)    e;
+} pci_capability_access_flags_ptr_result_t;
+
+pci_capability_access_flags_ptr_result_t
+pci_capability_access_flags_ptr_result_error(error_t err);
+pci_capability_access_flags_ptr_result_t
+pci_capability_access_flags_ptr_result_ok(pci_capability_access_flags_t *ret);
+
+typedef struct pci_function_option_flags_result {
+	pci_function_option_flags_t r;
+	error_t alignas(register_t) e;
+} pci_function_option_flags_result_t;
+
+pci_function_option_flags_result_t
+pci_function_option_flags_result_error(error_t err);
+pci_function_option_flags_result_t
+pci_function_option_flags_result_ok(pci_function_option_flags_t ret);
+
+typedef struct pci_function_option_flags_ptr_result {
+	pci_function_option_flags_t *r;
+	error_t alignas(register_t)  e;
+} pci_function_option_flags_ptr_result_t;
+
+pci_function_option_flags_ptr_result_t
+pci_function_option_flags_ptr_result_error(error_t err);
+pci_function_option_flags_ptr_result_t
+pci_function_option_flags_ptr_result_ok(pci_function_option_flags_t *ret);
+
+typedef struct pci_host_lockdown_state_result {
+	pci_host_lockdown_state_t   r;
+	error_t alignas(register_t) e;
+} pci_host_lockdown_state_result_t;
+
+pci_host_lockdown_state_result_t
+pci_host_lockdown_state_result_error(error_t err);
+pci_host_lockdown_state_result_t
+pci_host_lockdown_state_result_ok(pci_host_lockdown_state_t ret);
+
+typedef struct pci_host_lockdown_state_ptr_result {
+	pci_host_lockdown_state_t  *r;
+	error_t alignas(register_t) e;
+} pci_host_lockdown_state_ptr_result_t;
+
+pci_host_lockdown_state_ptr_result_t
+pci_host_lockdown_state_ptr_result_error(error_t err);
+pci_host_lockdown_state_ptr_result_t
+pci_host_lockdown_state_ptr_result_ok(pci_host_lockdown_state_t *ret);
+
+typedef struct pci_host_option_flags_result {
+	pci_host_option_flags_t	    r;
+	error_t alignas(register_t) e;
+} pci_host_option_flags_result_t;
+
+pci_host_option_flags_result_t
+pci_host_option_flags_result_error(error_t err);
+pci_host_option_flags_result_t
+pci_host_option_flags_result_ok(pci_host_option_flags_t ret);
+
+typedef struct pci_host_option_flags_ptr_result {
+	pci_host_option_flags_t	   *r;
+	error_t alignas(register_t) e;
+} pci_host_option_flags_ptr_result_t;
+
+pci_host_option_flags_ptr_result_t
+pci_host_option_flags_ptr_result_error(error_t err);
+pci_host_option_flags_ptr_result_t
+pci_host_option_flags_ptr_result_ok(pci_host_option_flags_t *ret);
+
+typedef struct pci_responder_id_result {
+	pci_responder_id_t	    r;
+	error_t alignas(register_t) e;
+} pci_responder_id_result_t;
+
+pci_responder_id_result_t
+pci_responder_id_result_error(error_t err);
+pci_responder_id_result_t
+pci_responder_id_result_ok(pci_responder_id_t ret);
+
+typedef struct pci_responder_id_ptr_result {
+	pci_responder_id_t	   *r;
+	error_t alignas(register_t) e;
+} pci_responder_id_ptr_result_t;
+
+pci_responder_id_ptr_result_t
+pci_responder_id_ptr_result_error(error_t err);
+pci_responder_id_ptr_result_t
+pci_responder_id_ptr_result_ok(pci_responder_id_t *ret);
+
 typedef struct pgtable_access_result {
 	pgtable_access_t	    r;
 	error_t alignas(register_t) e;
@@ -1858,6 +1998,26 @@ vcpu_affinity_type_ptr_result_t
 vcpu_affinity_type_ptr_result_error(error_t err);
 vcpu_affinity_type_ptr_result_t
 vcpu_affinity_type_ptr_result_ok(vcpu_affinity_type_t *ret);
+
+typedef struct vcpu_local_virq_type_result {
+	vcpu_local_virq_type_t	    r;
+	error_t alignas(register_t) e;
+} vcpu_local_virq_type_result_t;
+
+vcpu_local_virq_type_result_t
+vcpu_local_virq_type_result_error(error_t err);
+vcpu_local_virq_type_result_t
+vcpu_local_virq_type_result_ok(vcpu_local_virq_type_t ret);
+
+typedef struct vcpu_local_virq_type_ptr_result {
+	vcpu_local_virq_type_t	   *r;
+	error_t alignas(register_t) e;
+} vcpu_local_virq_type_ptr_result_t;
+
+vcpu_local_virq_type_ptr_result_t
+vcpu_local_virq_type_ptr_result_error(error_t err);
+vcpu_local_virq_type_ptr_result_t
+vcpu_local_virq_type_ptr_result_ok(vcpu_local_virq_type_t *ret);
 
 typedef struct vcpu_option_flags_result {
 	vcpu_option_flags_t	    r;

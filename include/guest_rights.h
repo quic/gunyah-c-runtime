@@ -13,8 +13,9 @@
 #define CAP_RIGHTS_ADDRSPACE_MAP_PROTECTED    (cap_rights_t)0x10U
 #define CAP_RIGHTS_ADDRSPACE_MODIFY_PROTECTED (cap_rights_t)0x20U
 #define CAP_RIGHTS_ADDRSPACE_ADD_INFO	      (cap_rights_t)0x40U
+#define CAP_RIGHTS_ADDRSPACE_TRIGGER_MSI      (cap_rights_t)0x80U
 #define CAP_RIGHTS_ADDRSPACE_OBJECT_ACTIVATE  (cap_rights_t)0x80000000U
-#define CAP_RIGHTS_ADDRSPACE_ALL	      (cap_rights_t)0x8000007fU
+#define CAP_RIGHTS_ADDRSPACE_ALL	      (cap_rights_t)0x800000ffU
 
 #define CAP_RIGHTS_CSPACE_CAP_CREATE	  (cap_rights_t)0x1U
 #define CAP_RIGHTS_CSPACE_CAP_DELETE	  (cap_rights_t)0x2U
@@ -65,6 +66,16 @@
 #define CAP_RIGHTS_PARTITION_OBJECT_ACTIVATE (cap_rights_t)0x80000000U
 #define CAP_RIGHTS_PARTITION_ALL	     (cap_rights_t)0x80000007U
 
+#define CAP_RIGHTS_PCI_FUNCTION_PASSTHROUGH	(cap_rights_t)0x1U
+#define CAP_RIGHTS_PCI_FUNCTION_ATTACH		(cap_rights_t)0x2U
+#define CAP_RIGHTS_PCI_FUNCTION_OBJECT_ACTIVATE (cap_rights_t)0x80000000U
+#define CAP_RIGHTS_PCI_FUNCTION_ALL		(cap_rights_t)0x80000003U
+
+#define CAP_RIGHTS_PCI_HOST_CREATE_FUNCTION (cap_rights_t)0x1U
+#define CAP_RIGHTS_PCI_HOST_SET_LOCKDOWN    (cap_rights_t)0x2U
+#define CAP_RIGHTS_PCI_HOST_OBJECT_ACTIVATE (cap_rights_t)0x80000000U
+#define CAP_RIGHTS_PCI_HOST_ALL		    (cap_rights_t)0x80000003U
+
 #define CAP_RIGHTS_POWER_SYSTEM_SUSPEND	 (cap_rights_t)0x1U
 #define CAP_RIGHTS_POWER_CPU_SUSPEND	 (cap_rights_t)0x2U
 #define CAP_RIGHTS_POWER_OBJECT_ACTIVATE (cap_rights_t)0x80000000U
@@ -85,8 +96,9 @@
 #define CAP_RIGHTS_THREAD_LIFECYCLE	  (cap_rights_t)0x80U
 #define CAP_RIGHTS_THREAD_WRITE_CONTEXT	  (cap_rights_t)0x100U
 #define CAP_RIGHTS_THREAD_DISABLE	  (cap_rights_t)0x200U
+#define CAP_RIGHTS_THREAD_BIND_LOCAL_VIRQ (cap_rights_t)0x400U
 #define CAP_RIGHTS_THREAD_OBJECT_ACTIVATE (cap_rights_t)0x80000000U
-#define CAP_RIGHTS_THREAD_ALL		  (cap_rights_t)0x800003ffU
+#define CAP_RIGHTS_THREAD_ALL		  (cap_rights_t)0x800007ffU
 
 #define CAP_RIGHTS_VGIC_ITS_BIND_VIC	     (cap_rights_t)0x1U
 #define CAP_RIGHTS_VGIC_ITS_ATTACH_ADDRSPACE (cap_rights_t)0x2U
@@ -106,8 +118,8 @@
 #define CAP_RIGHTS_VIRTIO_BACKEND_ASSERT_VIRQ		  (cap_rights_t)0x4U
 #define CAP_RIGHTS_VIRTIO_BACKEND_CONFIG		  (cap_rights_t)0x8U
 #define CAP_RIGHTS_VIRTIO_BACKEND_BIND_VPCI		  (cap_rights_t)0x10U
-#define CAP_RIGHTS_VIRTIO_BACKEND_OBJECT_ACTIVATE	  (cap_rights_t)0x80000000U
-#define CAP_RIGHTS_VIRTIO_BACKEND_ALL			  (cap_rights_t)0x8000001fU
+#define CAP_RIGHTS_VIRTIO_BACKEND_OBJECT_ACTIVATE (cap_rights_t)0x80000000U
+#define CAP_RIGHTS_VIRTIO_BACKEND_ALL		  (cap_rights_t)0x8000001fU
 
 #define CAP_RIGHTS_VIRTIO_IOMMU_BIND_VPCI	(cap_rights_t)0x1U
 #define CAP_RIGHTS_VIRTIO_IOMMU_MANAGE_STREAMS	(cap_rights_t)0x2U

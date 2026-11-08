@@ -12,7 +12,7 @@
 // prints it to the console.
 .macro	save_runtime_context_full
 	// Check for stack overflow, and branch to handle_stack_fault
-	// FIXME:
+	// FIXME: GitLab Ticket #13 - apouladi.
 
 	// SP (SP_EL1) points to the kernel stack
 	sub	sp, sp, TRAP_FRAME_FULL_SIZE

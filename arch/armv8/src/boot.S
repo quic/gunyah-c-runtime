@@ -135,7 +135,7 @@ local pac_done:
 local boot_stack_overflow:
 	panic_asm "Detected boot stack overflow"
 local hang:
-	// FIXME:
+	// FIXME: GitLab Ticket #5 - apouladi.
 	wfe
 	b	LOCAL(hang)
 function_end _start

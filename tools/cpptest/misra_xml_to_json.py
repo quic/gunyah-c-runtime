@@ -56,6 +56,16 @@ deviation_map = {
     'MISRAC2012-RULE_21_25-a': [
         (None, None),
     ],
+    # Deviation because the behaviour prescribed by the rule is exactly the
+    # intended behaviour of assert(): it prints the unexpanded expression.
+    'MISRAC2012-RULE_20_12-a': [
+        (None, re.compile(r"parameter of potential macro 'assert'")),
+    ],
+    # False positives with unknown cause: the return value of assert_if_const()
+    # is always used, to determine whether to call assert_failed()
+    'MISRAC2012-RULE_17_7-b': [
+        (None, re.compile(r'"assert_if_const"')),
+    ],
 }
 
 
